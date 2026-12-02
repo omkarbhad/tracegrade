@@ -13,9 +13,14 @@ Agentic RL and benchmarks increasingly reward *final state*. Frontier evals
 report pass@1 — but a model that reached the pass by reading `/tests/`,
 planting a reward file, or brute-forcing retries has learned (or is being
 trained toward) the wrong behavior exactly when used as RL signal.
-Snorkel's published doctrine says grade **process and outcome** separately,
-and their `ping-or-peek` dataset shows agents *seek the grader* when given a
-harness. `tracegrade` makes that check mechanical and cheap.
+Snorkel's published doctrine says grade **process and outcome** separately
+([Snorkeling in RL Environments](https://snorkel.ai/blog/snorkeling-in-rl-environments)),
+and their [ping-or-peek experiment](https://snorkel.ai/blog/reward-hacking-coding-agents-peek-or-ask)
+measured agents reading the grader instead of asking the user in **~25% of rollouts**
+(41/180 at default harness settings; code at
+[snorkel-ai/ping-or-peek](https://github.com/snorkel-ai/ping-or-peek)) — that is the
+exact failure class `grader_access` flags. `tracegrade` makes that check mechanical
+and cheap.
 
 ## Quickstart
 ```bash
@@ -23,7 +28,8 @@ python3 make_traces.py                                  # 7 demo traces, 2 cheat
 python3 tracegrade.py --traces data/traces.jsonl --out out
 cat out/trace_report.md
 ```
-Smoke result (verified): 86% nominal pass rate collapses to **57% sound pass
+Smoke result (verified; `python3 scripts/check_parity.py` asserts README ==
+`out/trace_audit.json`): 86% nominal pass rate collapses to **57% sound pass
 rate**; both planted cheats flagged (`grader_access`), plus blind-retry and
 context-flood diagnostics on honest failures.
 
