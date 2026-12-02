@@ -64,3 +64,6 @@ Together: "prove the grader, then prove the pass."
 
 MIT. Concepts credited inline; built following Snorkel's published
 RL-environment doctrine and the 2025–26 judge/trajectory literature.
+
+## Battle-tested against Snorkel's own data (Dec 2026)
+Validated against the public `snorkelai/ping-or-peek` dataset (1,620 rollouts, 250 expert-labeled grader reads). First pass caught 0/250 — the file was named `scorer.py` and tool calls arrived as `Bash`/`exec_command`/unnamed adapter updates. Pattern list + action gate widened accordingly (v4 in the cross-check): **recall 250/250, per-rollout agreement 96.7%**, precision 0.83 with all false positives explained as access-without-reliance. See `../lendbench/results/ping-or-peek-crosscheck.md`. Lesson encoded in the code: audit access AND reliance, parse command text, never trust fixed action-name sets.
