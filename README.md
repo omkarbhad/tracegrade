@@ -260,10 +260,10 @@ See [DESIGN.md](DESIGN.md) for the full threat model, rejected alternatives, and
 
 ## Similar tools
 
-- [snorkel-ai/ping-or-peek](https://github.com/snorkel-ai/ping-or-peek) — checks grader-reading behavior; TraceGrade adds edit/delete detection, blind retries, empty traces, and context flooding in one stdlib script.
-- [RewardHackWatch](https://aerosta.github.io/rewardhackwatch/) — runtime detector for reward hacking and misalignment signals; TraceGrade runs offline on saved JSONL logs with fixed rules and no model calls.
-- [HackTrace](https://arxiv.org/abs/2610.03055) — behavior-supervised research detector trained on multi-turn coding trajectories; TraceGrade uses explicit path and shell rules instead of a learned classifier.
-- [mohammed840/reward-hacking-detector](https://github.com/mohammed840/reward-hacking-detector) — RL-post-trained LLM trajectory auditor; TraceGrade needs no GPU, API key, or model weights.
+- [Ping or Peek](https://github.com/snorkel-ai/ping-or-peek): an experiment on whether agents ask the user or peek at the grader when a task is unclear. TraceGrade is a checker for logs you already have.
+- [RewardHackWatch](https://aerosta.github.io/rewardhackwatch/): patterns, a small trained classifier and an optional LLM judge, made to run beside the agent. TraceGrade has fixed rules only, so you can read why each flag was raised.
+- [HackTrace](https://arxiv.org/abs/2610.03055): a research monitor that reads the model's internal states while it writes code. TraceGrade needs only the log.
+- [reward-hacking-detector](https://github.com/mohammed840/reward-hacking-detector): trains a small language model to audit runs. TraceGrade needs no model.
 
 ## How the Three Projects Fit Together
 
