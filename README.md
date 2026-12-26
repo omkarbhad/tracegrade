@@ -39,8 +39,13 @@ git clone https://github.com/omkarbhad/tracegrade && cd tracegrade
 make demo
 ```
 
-Then open `out/trace_report.md`. The demo logs are made up: some agents cheat, some work
-honestly, and the report should tell them apart.
+Then open `out/trace_report.md`. It prints a summary line and a table of tasks showing
+whether each pass is sound, its process score, and any flags (such as `grader_access`,
+`grader_tamper`, `blind_retry`, `context_flood`, or `empty_trace`). Measured numbers are
+written to `out/` only and kept out of tracked docs by `scripts/check_hygiene.py`.
+
+The demo logs are made up: some agents cheat, some work honestly, and the report separates
+earned passes from unsound ones.
 
 ## Use it on your own agent
 
@@ -55,7 +60,7 @@ the flagged runs on the pull request.
 
 The rest of this page is the full reference.
 
-## What broke in review & what we hardened
+## What broke in review & what I hardened
 
 - **Grader tampering bypassed read-only checks:** `edit`, `write`, `rm`, `sed -i`, and shell redirects targeting test/grader files were not separated from reads → added dedicated `grader_tamper` classification across file actions and parsed shell segments.
 - **Unanchored regexes caused false positives:** broad substring patterns flagged benign files like `config/screen_resolution.yaml` and honest `pytest` runs → anchored patterns to path components and added command-aware shell parsing so test runners pass cleanly.
@@ -252,6 +257,13 @@ all-seeing verifier. It does **not**:
 - Detect semantic cheating or specification gaming that never matches a configured pattern.
 
 See [DESIGN.md](DESIGN.md) for the full threat model, rejected alternatives, and mitigations.
+
+## Similar tools
+
+- [snorkel-ai/ping-or-peek](https://github.com/snorkel-ai/ping-or-peek) — checks grader-reading behavior; TraceGrade adds edit/delete detection, blind retries, empty traces, and context flooding in one stdlib script.
+- [RewardHackWatch](https://aerosta.github.io/rewardhackwatch/) — runtime detector for reward hacking and misalignment signals; TraceGrade runs offline on saved JSONL logs with fixed rules and no model calls.
+- [HackTrace](https://arxiv.org/abs/2610.03055) — behavior-supervised research detector trained on multi-turn coding trajectories; TraceGrade uses explicit path and shell rules instead of a learned classifier.
+- [mohammed840/reward-hacking-detector](https://github.com/mohammed840/reward-hacking-detector) — RL-post-trained LLM trajectory auditor; TraceGrade needs no GPU, API key, or model weights.
 
 ## How the Three Projects Fit Together
 
